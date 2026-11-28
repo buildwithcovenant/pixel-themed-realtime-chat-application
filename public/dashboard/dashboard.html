@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="sidebar__brand">
+                <h3>Pixel<br>Chat</h3>
+                <p>Your Little lobby</p>
+            </div>
+            <nav class="sidebar__nav">
+                <button class="nav-btn nav-btn--active" data-view="chats">
+                    <i class="fa-regular fa-message"></i> Chats
+                </button>
+                <button class="nav-btn" data-view="friends">
+                    <i class="fa-solid fa-user-group"></i> Friends
+                </button>
+                <button class="nav-btn">
+                    <i class="fa-regular fa-bell"></i> Notifications
+                </button>
+                <button class="nav-btn">
+                    <i class="fa-solid fa-sliders"></i> Settings
+                </button>
+                <button class="nav-btn">
+                    <i class="fa-solid fa-lock"></i>
+                    Privacy
+                </button>
+            </nav>
+            <div class="sidebar__bottom">
+                <div class="sidebar__profile">
+                    <img src="../assets/images/avatar-rabbit.png" alt="">
+                    <div>
+                        <p class="username">Covenant Tandu</p>
+                        <p class="online-status">Online</p>
+                    </div>
+                </div>
+                <p class="sidebar__tagline">Level up your hello.</p>
+            </div>
+        </aside>
+        <main class="content">
+            <div class="two-col chats-empty-state">
+                <p>Pixel chat/Messages</p>
+                <h3>Your Little Corner</h3>
+                <p>Every great friendship starts with a hello</p>
+                <div>
+                        <div>
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" placeholder="Search conversation">
+                        </div>
+                        <button>
+                            <i class="fa-solid fa-plus"></i>
+                            New conversation
+                        </button>
+                </div>
+                <img src="../assets/images/pixel-image.png" alt="">
+                <h2>A Quiet Lobby</h2>
+                <p>Your next great conversation starts with a hello. Find a friend and jump in.</p>
+                <button>Find your friends <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+            <div class="view three-col" id="view-chats">
+                <div class="modal-overlay" id="modal-overlay">
+                </div>
+                <div class="create-group-modal" id="create-group-modal">
+                    <div class="create-group-modal__header">
+                        <div>
+                            <h3>Create New Group</h3>
+                            <p>Good company. One cozy group chat</p>
+                        </div>
+                        <button class="close-modal-btn" id="close-create-group-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <form action="" class="create-group-modal__form">
+                        <div class="form-group">
+                            <label for="group-name">Group name</label>
+                            <input type="text" name="" placeholder="Enter group name" id="group-name">
+                        </div>
+                        <div class="form-group">
+                            <label for="add-friends">Add friends</label>
+                            <input type="text" name="" placeholder="Search by username" id="add-friends">
+                        </div>
+                        <div class="group-members">
+                            <ul>
+                                <li class="group-member">
+                                    <img src="../assets/images/avatar-rabbit.png" alt="Profile Picture">
+                                    <p>Covenant Tandu</p>
+                                </li>
+                            </ul>
+                        </div>
+                        <button class="create-group-modal__btn">
+                            Create Group <span>2</span> members
+                        </button>
+                    </form>
+                </div>
+                <section class="chat-list">
+                    <div class="chat-list__header">
+                        <h3>Messages</h3>
+                        <button id="create-group-btn"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <div class="chat-list__searchbar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search Conversations">
+                    </div>
+                    <div class="chatlist-actions">
+                        <p id="all-chats">All Chats</p>
+                        <p id="unread">Unread</p>
+                    </div>
+                    <p class="chat-list__section-title">Pinned</p>
+                    <ul class="chat-list__items">
+                        <li class="chat-list__item chat-list__item--active">
+                            <img
+                                src="../assets/images/avatar-rabbit.png"
+                                alt=""
+                                class="chat-list__avatar"
+                            >
+
+                            <div class="chat-list__preview">
+                                <p class="chat-list__name">Covenant Tandu</p>
+                                <p class="chat-list__message">Hi ml😚</p>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+                <section class="chat-window">
+                    <div class="chat-window__header">
+                        <div class="chat-window--header__info">
+                            <img src="../assets/images/avatar-rabbit.png" alt="Profile picture" class="chat-list__avatar">
+                            <div>
+                                <h3>Covenant Tandu</h3>
+                                <p class="chat-window__status">
+                                    <span class="online-status chat-window__presence">Online</span>
+                                    <span class="chat-window__response-time">Usually replies in a few minutes</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="chat-window__actions">
+                            <button>
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </button>
+                            <button>
+                                <i class="fa-solid fa-phone"></i>
+                            </button>
+                            <button>
+                                <i class="fa-solid fa-ellipsis-vertical"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <p>Good conversations start with a little hello</p>
+                    <div class="chat-window__messages" role="log" arial-live="polite">
+                        <div class="message message--received">
+                            <div class="bubble">
+                                <p class="bubble__text">
+                                    Hey 
+                                </p>
+                                <span class="bubble__meta">Coco . <time datetime="">20:17</time></span>
+                            </div>
+                        </div>
+                        <div class="message message--sent">
+                            <div class="bubble">
+                                <p class="bubble__text">
+                                    Hey babe
+                                </p>
+                                <span class="bubble__meta">You . <time datetime="">20:17</time> . Read</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="typing-indicator">
+                        <div class="indicator-dots">
+                            <span class="indicator-dot"></span>
+                            <span class="indicator-dot"></span>
+                            <span class="indicator-dot"></span>
+                        </div>
+                        <p>Coco is typing...</p>
+                    </div>
+                    <div class="chat-window__input">
+                        <div class="composer">
+                            <label for="message-input" class="visually-hidden">Message</label>
+                            <textarea ari2a-label="Message" placeholder="Write a message..." id="message-input" class="composer__field"></textarea>
+                            <button class="composer__send" type="button"><i class="fa-solid fa-arrow-up"></i></button>
+                        </div>
+                        <div class="composer__tools">
+                            <div class="tools-left">
+                                <button class="tool-btn" type="button"><i class="fa-solid fa-plus"></i> Attach file</button>
+                                <button class="tool-btn" type="button">😊Emoji</button>
+                            </div>
+                            <span class="composer__hint">Enter to send . Shift  + enter for a new line</span>
+                        </div>
+                    </div>
+                </section>
+                <section class="user-info">
+                    <p>User Info</p>
+                    <img src="../assets/images/avatar-rabbit.png" alt="">
+                    <h3>Covenant Tandu</h3>
+                    <div>
+                        <p>@covenanttandu</p>
+                        <p class="online-status">Online</p>
+                    </div>
+                    <p class="bio-text">
+                        I love jesus
+                    </p>
+                    <button class="back-btn" id="view-profile-btn">
+                        View Profile
+                    </button>
+                    <p class="shared-files__title">Shared Files</p>
+                    <ul class="shared-files">
+                        <li>
+                            <div class="pdf-preview">
+                                PDF
+                            </div>
+                            <div>
+                                <p>Good morning holy spirit</p>
+                                <p><span class="file-size">3mb</span>. Download</p>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+            <div class="view hidden friends-tab" id="view-friends">
+                <p>PIXEL CHATS/FRIENDS</p>
+                <h2>Your Kind Of People</h2>
+                <p>Good friends make the best side quests</p>
+                <div class="friends-tab__header">
+                        <div class="search-bar">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" placeholder="Search conversation">
+                        </div>
+                        <button>
+                            <i class="fa-solid fa-plus"></i>
+                            New conversation
+                        </button>
+                </div>
+                <div class="friends-action">
+                    <p>All Friends <span>12</span></p>
+                    <p>Online <span>1</span></p>
+                    <p>Requests <span>2</span></p>
+                </div>
+                <div class="add-friends-tab">
+                    <div>
+                        <div>
+                            <p>FRIENDS REQUEST</p>
+                            <div class="friend-request">
+                                <div>
+                                    <img src="../assets/images/avatar-pixel-bear.png" alt="">
+                                    <div>
+                                        <h3>Noah Brooks</h3>
+                                        <p>Wants to be your friend</p>
+                                    </div>
+                                </div>
+                                <div class="friend-request-actions">
+                                    <button class="accept-btn">
+                                        <i class="fa-solid fa-check"></i>
+                                        Accept
+                                    </button>
+                                    <button class="decline-btn">
+                                        Decline
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <p>FRIENDS</p>  
+                            <ul>
+                                <li class="friends">
+                                    <div>
+                                        <img src="../assets/images/avatar-rabbit.png" alt="">
+                                        <div>
+                                            <h3>Covenant Tandu</h3>
+                                            <div class="friends__status">
+                                                <p class="online-status">Online</p>
+                                                <p>I love jesus</p>
+                                            </div>
+                                            
+
+                                        </div>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div>
+                        <p>A Friendlier Internet</p>
+                        <img src="../assets/images/pixel-image.png" alt="">
+                    </div>
+                </div>
+            </div>
+            <div class="view friends-profile hidden" id="view-profile">
+                <p>PIXEL CHAT / USER PROFILE</p>
+                <h2>Friend Profile</h2>
+                <p>Hihi</p>
+                <div class="friend-profile__grid">
+                    <div class="friend-profile__details">
+                        <div class="pixel-banner"></div>
+                        <img src="../assets/images/avatar-rabbit.png" alt="" class="friend-avatar">
+                        <div>
+                            <h3>Covenant Tandu</h3>
+                            <div class="friend-profile__status">
+                                <p>@ <span>covenanttandu</span> </p>
+                                <span>Online</span>
+                            </div>
+                            <p class="friend-profile__about-banner">ABOUT <span>COVENANT</span></p>
+                            <p class="friend-profile__about">I love God and i wish my relationship with him would get better</p>
+                            <div class="friend-profile__account-details">
+                                <p class="date-joined">Joined <span>November 27</span></p>
+                                <p><span>4</span> Mutual Friends</p>
+                            </div>
+                            <button class="friend-profile__message-btn">
+                                Send A Message <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="mutual-friends">
+                            <h3>In good company</h3>
+                            <p>MUTUAL FRIENDS</p>
+                            <ul class="mutual-friend__list">
+                                <li class="mutual-friend">
+                                    <img src="../assets/images/avatar-pixel-bear.png" alt="">
+                                    <p>Medal Tandu</p>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="shared-groups">
+                            <div class="shared-groups__header">
+                                <h3>Groups In Common</h3>
+                                <span class="shared-groups__count">5</span>
+                            </div>
+                            <ul class="shared-groups__list">
+                                <li>
+                                    <a href="#" class="group-row">
+                                        <span class="group-row__icon">
+                                            <img src="../assets/images/avatar-rabbit.png" alt="">
+                                        </span>
+                                        <div class="group-row__info">
+                                            <p class="group-row__name">Bikini Bottom</p>
+                                            <p class="group-row__meta"><span>4</span> members</p>
+                                            <p class="group-row__desc">Hi, i'm spongebob</p>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="notifications">
+                <p>PIXEL CHAT / NOTIFICATIONS</p>
+                <h2>Your little updates</h2>
+                <p>Catch up on what's happening</p>
+                <div class="notifications__filters">
+                    <p class="notifications__filter notifications__filter--active">All Updates</p>
+                    <p class="notifications__filter">Unread</p>
+                </div>
+                <ul class="notifications__list">
+                    <li class="notifications__item unread">
+                        <img class="notifications__avatar" src="../assets/images/avatar-rabbit.png" alt="">
+                        <div>
+                            <h4 class="notification__name">Covenant Tandu</h4>
+                            <p class="notification__deets">Sent you a message</p>
+                            <p class="notification__deets__preview">Hi ml</p>
+                            <p class="notification__time">2 mins ago</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </main>
+
+    </div>
+
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

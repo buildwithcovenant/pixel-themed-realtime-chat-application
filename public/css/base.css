@@ -41,3 +41,7 @@ button{
     border: none;
     font-family: inherit;
 }
+
+ul{
+    list-style: none;
+}

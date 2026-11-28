@@ -18,6 +18,8 @@
     --font-pixel: 'Press Start 2P', monospace;
     --font-body: 'Inter', sans-serif;
 
+    --card-bg: #FFFDF8;
+
     /* Body font (Inter): normal readable sizes */
     --text-xs: 0.75rem;    /* 12px: timestamps, hints */
     --text-sm: 0.875rem;   /* 14px: secondary text, captions */
@@ -34,6 +36,10 @@
     /*For inputs*/
     --input-bg: #FFFDF8;
     --light-lavender: #F0E9FF;
+    --input-border: #DCD2DF;
+    --bg-modal: rgba(0, 0, 0, 0.3);
+
+    --grey: #75677F;
 
     --leading-body: 1.5;
     --leading-pixel: 1.6;

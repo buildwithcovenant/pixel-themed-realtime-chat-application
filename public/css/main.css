@@ -1,4 +1,5 @@
 @import "token.css";
 @import "base.css";
 @import "pages/auth.css";
-@import "components/status-card.css"
+@import "components/status-card.css";
+@import "layout/dashboard.css";
